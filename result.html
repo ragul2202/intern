@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediction Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f111a;
+      color: #e0e0e0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #1b1f2a;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+    }
+    h1, h2, h3 {
+      color: #00e6e6;
+      text-align: center;
+    }
+    .card {
+      background: #23283b;
+      margin: 20px 0;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 8px 10px;
+      border: 1px solid #333;
+      text-align: center;
+    }
+    th {
+      background: #00e6e6;
+      color: #000;
+    }
+    .btn {
+      background: linear-gradient(135deg, #00bcd4, #0097a7);
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .btn:hover { background: #00acc1; }
+    footer {
+      margin-top: 25px;
+      text-align: center;
+      color: #888;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧾 Ransomware Prediction Results</h1>
+
+    <div class="card">
+      <h2>🎯 Predicted Ransomware Family:</h2>
+      <p style="font-size: 22px; font-weight: 600; color: #00e6e6;">{{ report.prediction }}</p>
+      <p style="color: #bbb;">Generated at: {{ report.timestamp }}</p>
+    </div>
+
+    <div class="card">
+      <h3>📊 Probability Scores</h3>
+      {% if report.probabilities %}
+      <table>
+        <thead><tr><th>Rank</th><th>Class</th><th>Probability</th></tr></thead>
+        <tbody>
+          {% for row in report.probabilities %}
+  <tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ row.class }}</td>
+    <td>{{ "%.4f"|format(row.score) }}</td>
+  </tr>
+{% endfor %}
+
+        </tbody>
+      </table>
+      {% else %}
+      <p>No probability data available.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h3>📋 Input Features</h3>
+      {% if report.input_features %}
+        <table>
+          <thead><tr><th>Feature</th><th>Value</th></tr></thead>
+          <tbody>
+            {% for k, v in report.input_features.items() %}
+              <tr><td>{{ k }}</td><td>{{ v }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No input features found.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h3>🧠 Explanation</h3>
+      <p>{{ report.explanation_text }}</p>
+      {% if report.explanation_details %}
+        <table>
+          <thead><tr><th>Feature</th><th>Impact</th><th>Effect</th></tr></thead>
+          <tbody>
+            {% for detail in report.explanation_details %}
+              <tr>
+                <td>{{ detail.readable or detail.feature }}</td>
+                <td>{{ "%.4f"|format(detail.shap) }}</td>
+                <td>{{ detail.role }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No feature-level explanation available.</p>
+      {% endif %}
+    </div>
+
+    <div style="margin-top: 24px; text-align:center;">
+      <a href="{{ url_for('download_report') }}" class="btn">📥 Download PDF Report</a>
+      <a href="{{ url_for('index') }}" class="btn" style="background:linear-gradient(135deg,#444,#666);margin-left:10px;">🔙 Back</a>
+    </div>
+
+    <footer>
+      <p>Ransomware Attribution System © 2025 | Built with Flask + ML</p>
+    </footer>
+  </div>
+</body>
+</html>

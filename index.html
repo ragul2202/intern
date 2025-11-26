@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Powered Ransomware Attribution System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #001f3f, #000);
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 90%;
+      background: rgba(20, 20, 40, 0.85);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    h1 {
+      color: #00ffff;
+      text-shadow: 0 0 15px #00ffff;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #00e6e6;
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 30px;
+    }
+
+    form {
+      margin-top: 30px;
+    }
+
+    input[type="file"] {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(0,255,255,0.3);
+      padding: 15px;
+      width: 100%;
+      border-radius: 10px;
+      color: #00ffff;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background 0.3s ease, border 0.3s ease;
+    }
+
+    input[type="file"]:hover {
+      background: rgba(0,255,255,0.1);
+      border-color: #00ffff;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 30px;
+      background: linear-gradient(135deg, #00e6e6, #007bff);
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 10px;
+      transition: background 0.3s, transform 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #00ffff, #00b3b3);
+      transform: translateY(-2px);
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 4px solid #00e6e6;
+      padding: 20px 30px;
+      border-radius: 15px;
+      margin: 20px 0;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+      text-align: left;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .metric-box {
+      background: rgba(0, 255, 255, 0.05);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+
+    .metric-box h3 {
+      margin: 0;
+      color: #00ffff;
+      font-size: 16px;
+    }
+
+    .metric-box p {
+      margin: 5px 0 0;
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      color: #aaa;
+      font-size: 13px;
+      margin-top: 30px;
+    }
+
+    .glow {
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00ffff; }
+      to { text-shadow: 0 0 25px #00ffff, 0 0 35px #00b3b3; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1 class="glow">🤖 AI-Powered Ransomware Attribution System</h1>
+    <h2>Upload a ransomware behavior CSV file to identify the responsible threat family</h2>
+
+    <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".csv" required>
+      <br>
+      <button type="submit" class="btn">🚀 Predict</button>
+    </form>
+
+    {% if metrics %}
+    <div class="card">
+      <h3>📈 Model Training Metrics</h3>
+      <div class="metrics">
+        <div class="metric-box">
+          <h3>Accuracy</h3>
+          <p>{{ "%.3f"|format(metrics.accuracy) }}</p>
+        </div>
+        <div class="metric-box">
+          <h3>Precision</h3>
+          <p>{{ "%.3f"|format(metrics.precision) }}</p>
+        </div>
+        <div class="metric-box">
+          <h3>Recall</h3>
+          <p>{{ "%.3f"|format(metrics.recall) }}</p>
+        </div>
+        <div class="metric-box">
+          <h3>F1 Score</h3>
+          <p>{{ "%.3f"|format(metrics.f1_score) }}</p>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <footer>
+      <p>© 2025 | AI-Driven Cyber Attribution Framework | Built with Flask, ML & Explainable AI</p>
+    </footer>
+  </div>
+</body>
+</html>
